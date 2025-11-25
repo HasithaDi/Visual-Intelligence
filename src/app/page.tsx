@@ -1,65 +1,65 @@
-import Image from "next/image";
+import React from 'react'
+import { Bell, User, LayoutDashboard, Settings, Upload } from "lucide-react";
 
-export default function Home() {
+const Home = () => {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <div className="min-h-screen flex bg-gradient-to-br from-blue-900 via-purple-800 to-purple-900 text-white">
+        {/* Sidebar */}
+        <aside className="w-64 p-6 bg-gradient-to-b from-blue-800 to-purple-900 hidden md:block">
+        <div className="text-2xl font-bold mb-12 flex items-center gap-2">
+        <span className="text-pink-400">∞</span> Visual Intelligence
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+        <nav className="flex flex-col gap-6">
+        <a className="flex items-center gap-3 text-white/80 hover:text-white cursor-pointer">
+        <span><LayoutDashboard className="w-6 h-6 cursor-pointer hover:text-white" /></span> Dashboard
+        </a>
+        <a className="flex items-center gap-3 text-white/80 hover:text-white cursor-pointer">
+        <span><Upload className="w-6 h-6 cursor-pointer hover:text-white" /></span> Upload
+        </a>
+        <a className="flex items-center gap-3 text-white/80 hover:text-white cursor-pointer">
+        <span><Settings className="w-6 h-6 cursor-pointer hover:text-white" /></span> Settings
+        </a>
+        </nav>
+        </aside>
+
+
+        {/* Main Content */}
+        <main className="flex-1 p-10 relative">
+        {/* Top Right Icons */}
+        <div className="absolute top-8 right-10 flex items-center gap-6 text-white/80">
+        <Bell className="w-6 h-6 cursor-pointer hover:text-white" />
+        <User className="w-6 h-6 cursor-pointer hover:text-white" />
         </div>
-      </main>
+
+
+        {/* Title */}
+        <h1 className="text-4xl font-bold text-center mb-2">AI Analyzing Intelligence</h1>
+        <div className="w-32 h-1 bg-white/40 mx-auto mb-10"></div>
+
+
+        {/* Upload Card */}
+        <div className="bg-white/10 p-10 rounded-3xl max-w-3xl mx-auto backdrop-blur-md shadow-xl">
+        <h2 className="text-center text-xl font-semibold mb-6">Upload Product Assets</h2>
+
+
+        {/* Upload Area */}
+        <div className="border-2 border-dashed border-white/30 rounded-2xl p-16 text-center">
+        <div className="flex items-center justify-center mb-4">
+          <Upload className="w-16 h-16 text-white/80 hover:text-white"/>
+        </div>
+        <p className="text-white/80 mb-2">Drop files here or click to browse</p>
+        <p className="text-white/40 text-sm">Supports: Images (JPG, PNG), Videos (MP4), PDF</p>
+        </div>
+
+
+        {/* Button */}
+        <button className="mt-10 w-full py-3 rounded-xl bg-white/20 hover:bg-white/30 transition font-medium">
+        Continue to Configuration
+        </button>
+        </div>
+        </main>
     </div>
-  );
+  )
 }
+
+export default Home
